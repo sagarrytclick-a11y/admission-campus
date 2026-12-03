@@ -2,7 +2,7 @@
 
 import React, { useEffect } from 'react'
 import { useFormModal } from '@/context/FormModalContext'
-import { X, Send, User, Mail, Phone, MapPin, CheckCircle2, AlertCircle, GraduationCap } from 'lucide-react'
+import { X, Send, User, Mail, Phone, MapPin, CheckCircle2, AlertCircle, GraduationCap, ShieldCheck } from 'lucide-react'
 
 export const FormModal: React.FC = () => {
   const { isOpen, closeModal, formData, updateFormData, resetForm } = useFormModal()
@@ -64,65 +64,65 @@ export const FormModal: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-[1100] flex items-center justify-center p-3 sm:p-4"
+      className="fixed inset-0 z-[1100] flex items-center justify-center p-2 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="form-modal-title"
     >
+      {/* Backdrop */}
       <button
         type="button"
         aria-label="Close modal"
-        className="absolute inset-0 bg-[#12141D]/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-200"
         onClick={handleClose}
       />
 
       <form
         onSubmit={handleSubmit}
-        className="relative z-10 w-full max-w-[calc(100vw-1.5rem)] sm:max-w-md md:max-w-lg flex flex-col max-h-[min(88dvh,640px)] sm:max-h-[90vh] bg-white rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.25)] border border-slate-100 overflow-hidden animate-in zoom-in-95 fade-in duration-200"
+        className="relative z-10 flex w-full max-w-[calc(100vw-1rem)] max-h-[min(92dvh,640px)] flex-col overflow-hidden rounded-2xl bg-white shadow-[0_24px_70px_-24px_rgba(15,23,42,0.55)] ring-1 ring-slate-900/5 animate-in fade-in zoom-in-95 slide-in-from-bottom-4 duration-300 sm:max-w-md"
       >
-        <div className="h-1.5 w-full bg-linear-to-r from-[#0066F5] via-[#0066F5] to-[#0047B3] shrink-0" />
-
         {/* Header */}
-        <div className="shrink-0 px-4 sm:px-6 pt-4 sm:pt-5 pb-3 sm:pb-4 flex items-start justify-between gap-3 border-b border-slate-100">
-          <div className="min-w-0 flex items-start gap-2.5 sm:gap-3">
-            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-[#0066F5]/10 text-[#0066F5]">
-              <GraduationCap size={18} className="sm:w-5 sm:h-5" />
+        <div className="relative shrink-0 overflow-hidden border-b border-white/10 bg-linear-to-br from-[#0066F5] to-[#0047B3] px-4 py-3.5 text-white sm:px-5 sm:py-4">
+          <div className="pointer-events-none absolute -right-6 -top-8 h-24 w-24 rounded-full bg-[#FACC15]/20 blur-2xl" />
+          <div className="pointer-events-none absolute -bottom-10 left-8 h-24 w-24 rounded-full bg-white/10 blur-2xl" />
+          <div className="relative flex items-start justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/20">
+                <GraduationCap size={18} />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#FACC15]">
+                  Free Consultation
+                </p>
+                <h2 id="form-modal-title" className="truncate text-lg font-bold leading-tight tracking-tight sm:text-xl">
+                  Get in Touch
+                </h2>
+              </div>
             </div>
-            <div className="min-w-0 pt-0.5">
-              <h2
-                id="form-modal-title"
-                className="text-base sm:text-xl font-bold text-[#1E293B] tracking-tight leading-tight"
-              >
-                Get in <span className="text-[#0066F5]">Touch</span>
-              </h2>
-              <p className="text-[11px] sm:text-xs text-[#64748B] mt-0.5 leading-snug">
-                Connect with our admission strategists.
-              </p>
-            </div>
+            <button
+              type="button"
+              onClick={handleClose}
+              className="shrink-0 rounded-lg p-1.5 text-white/80 transition-colors hover:bg-white/15 hover:text-white"
+              aria-label="Close"
+            >
+              <X size={18} />
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={handleClose}
-            className="shrink-0 p-2 -mr-1 text-slate-400 hover:text-[#0066F5] hover:bg-[#E8F1FF]/60 rounded-lg transition-colors"
-            aria-label="Close"
-          >
-            <X size={18} />
-          </button>
         </div>
 
         {/* Scrollable fields */}
-        <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-3.5 sm:py-4 space-y-3 min-h-0">
+        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5">
           <div className="grid grid-cols-1 gap-3">
             {fields.map((field) => (
               <div key={field.id} className="group">
                 <label
                   htmlFor={`modal-${field.id}`}
-                  className="text-[10px] font-bold text-[#64748B] uppercase tracking-wider mb-1.5 block"
+                  className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500"
                 >
                   {field.label}
                 </label>
                 <div className="relative">
-                  <div className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#0066F5] transition-colors pointer-events-none">
+                  <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-[#0066F5]">
                     <field.icon size={15} />
                   </div>
                   <input
@@ -133,7 +133,7 @@ export const FormModal: React.FC = () => {
                     inputMode={field.type === 'tel' ? 'tel' : field.type === 'email' ? 'email' : 'text'}
                     value={formData[field.id]}
                     onChange={(e) => updateFormData({ [field.id]: e.target.value })}
-                    className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-[#1E293B] placeholder:text-slate-400 focus:bg-white focus:border-[#0066F5] focus:ring-2 focus:ring-[#0066F5]/15 outline-none transition-all text-sm font-medium"
+                    className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm font-medium text-slate-800 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#0066F5] focus:bg-white focus:ring-4 focus:ring-[#0066F5]/10"
                     placeholder={field.placeholder}
                   />
                 </div>
@@ -143,7 +143,7 @@ export const FormModal: React.FC = () => {
             <div className="group">
               <label
                 htmlFor="modal-course"
-                className="text-[10px] font-bold text-[#64748B] uppercase tracking-wider mb-1.5 block"
+                className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500"
               >
                 Course you&apos;re looking for
               </label>
@@ -152,7 +152,7 @@ export const FormModal: React.FC = () => {
                   id="modal-course"
                   value={formData.course_category}
                   onChange={(e) => updateFormData({ course_category: e.target.value })}
-                  className="w-full pl-3 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-[#1E293B] focus:bg-white focus:border-[#0066F5] focus:ring-2 focus:ring-[#0066F5]/15 outline-none transition-all text-sm font-medium appearance-none"
+                  className="w-full appearance-none rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-3 pr-9 text-sm font-medium text-slate-800 outline-none transition-all hover:border-slate-300 focus:border-[#0066F5] focus:bg-white focus:ring-4 focus:ring-[#0066F5]/10"
                 >
                   <option value="">Select a course category</option>
                   <option value="Medical">Medical</option>
@@ -162,8 +162,8 @@ export const FormModal: React.FC = () => {
                   <option value="Engineering">Engineering</option>
                   <option value="Online MBA">Online MBA</option>
                 </select>
-                <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">
+                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                   </svg>
                 </div>
@@ -172,14 +172,14 @@ export const FormModal: React.FC = () => {
           </div>
 
           {submitStatus === 'success' && (
-            <div className="flex items-center gap-2.5 p-3 bg-emerald-50 text-emerald-700 rounded-lg border border-emerald-100">
+            <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-emerald-700">
               <CheckCircle2 size={16} className="shrink-0" />
               <p className="text-xs font-semibold">Request received! We&apos;ll contact you soon.</p>
             </div>
           )}
 
           {submitStatus === 'error' && (
-            <div className="flex items-center gap-2.5 p-3 bg-red-50 text-red-700 rounded-lg border border-red-100">
+            <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-red-700">
               <AlertCircle size={16} className="shrink-0" />
               <p className="text-xs font-semibold">Something went wrong. Please try again.</p>
             </div>
@@ -187,22 +187,22 @@ export const FormModal: React.FC = () => {
         </div>
 
         {/* Actions */}
-        <div className="shrink-0 px-4 sm:px-6 pt-3 pb-4 sm:pb-5 border-t border-slate-100 bg-white">
+        <div className="shrink-0 border-t border-slate-100 bg-slate-50/80 px-4 pb-3 pt-3 sm:px-5 sm:pb-4">
           <div className="flex gap-2.5">
             <button
               type="button"
               onClick={handleClose}
-              className="flex-1 py-2.5 sm:py-3 text-sm font-semibold text-[#64748B] bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors active:scale-[0.98]"
+              className="flex-1 rounded-lg bg-white py-2.5 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 transition-all hover:bg-slate-100 hover:text-slate-800 active:scale-[0.98] sm:text-sm"
             >
-              Close
+              Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex-[1.6] py-2.5 sm:py-3 bg-[#0066F5] hover:bg-[#0047B3] text-white rounded-xl font-bold text-sm shadow-md shadow-[#0066F5]/25 transition-colors active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-2"
+              className="flex flex-[1.6] items-center justify-center gap-2 rounded-lg bg-linear-to-r from-[#0066F5] to-[#0047B3] py-2.5 text-xs font-bold text-white shadow-lg shadow-[#0066F5]/25 transition-all hover:shadow-xl hover:shadow-[#0066F5]/30 active:scale-[0.98] disabled:opacity-60 disabled:active:scale-100 sm:text-sm"
             >
               {isSubmitting ? (
-                <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <div className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
               ) : (
                 <>
                   <Send size={14} />
@@ -211,8 +211,8 @@ export const FormModal: React.FC = () => {
               )}
             </button>
           </div>
-          <p className="mt-2.5 text-center text-[10px] text-[#94A3B8] font-medium tracking-wide">
-            Privacy protected · Secure submission
+          <p className="mt-2.5 flex items-center justify-center gap-1.5 text-center text-[10px] font-medium text-slate-400">
+            <ShieldCheck size={12} /> Privacy protected · Secure submission
           </p>
         </div>
       </form>

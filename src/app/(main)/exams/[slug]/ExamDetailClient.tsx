@@ -17,7 +17,8 @@ import {
   ArrowRight,
   Timer,
   TrendingUp,
-  CalendarDays
+  CalendarDays,
+  Target
 } from 'lucide-react'
 
 // --- Interfaces (Same as before) ---
@@ -103,7 +104,7 @@ export default function ExamDetailClient({
             <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
               {exam.hero_section?.title || exam.name}
             </h1>
-            <p className="text-lg text-slate-400 mb-8 max-w-lg leading-relaxed">
+            <p className="text-lg text-white/80 mb-8 max-w-lg leading-relaxed">
               {exam.hero_section?.subtitle}
             </p>
             <div className="flex flex-wrap gap-4">
@@ -189,7 +190,7 @@ export default function ExamDetailClient({
           {exam.exam_pattern && (
             <section id="pattern" className="scroll-mt-32 bg-white rounded-3xl p-8 border border-slate-200 shadow-sm">
               <h2 className="text-3xl text-[#0066F5] font-bold mb-8">{exam.exam_pattern.title}</h2>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10">
+              <div className="grid grid-cols-2 gap-6 mb-10">
                 <StatCard icon={<Timer />} label="Duration" value={`${exam.exam_pattern.total_duration_mins}m`} color="[#0066F5]" />
                 <StatCard icon={<TrendingUp />} label="Score Range" value={exam.exam_pattern.score_range} color="[#FACC15]" />
               </div>
@@ -234,26 +235,41 @@ export default function ExamDetailClient({
             </section>
           )}
 
-          {/* Results */}
+          {/* Result Statistics */}
           {exam.result_statistics && (
-            <section id="results" className="scroll-mt-32 bg-linear-to-br from-[#0066F5] to-[#0047B3] text-white rounded-[2.5rem] p-8 md:p-12 overflow-hidden relative shadow-xl shadow-[#0066F5]/20">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-[#FACC15]/20 rounded-full blur-3xl -mr-32 -mt-32" />
+            <section
+              id="results"
+              className="scroll-mt-32 relative overflow-hidden rounded-[2.5rem] border border-[#0047B3]/20 bg-linear-to-br from-[#0066F5] to-[#0047B3] p-8 md:p-12 text-white shadow-xl shadow-[#0066F5]/20"
+            >
+              {/* Decorative glows */}
+              <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#FACC15]/20 blur-3xl" />
+              <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
+
               <div className="relative z-10">
-                <h2 className="text-3xl font-bold mb-4">{exam.result_statistics.title}</h2>
-                <p className="text-slate-400 mb-10 max-w-2xl">{exam.result_statistics.description}</p>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-                   <div>
-                      <p className="text-slate-500 text-xs font-bold uppercase tracking-widest mb-1">Total Marks</p>
-                      <p className="text-4xl font-black">{exam.result_statistics.total_marks}</p>
-                   </div>
-                   <div>
-                      <p className="text-slate-500 text-xs font-bold uppercase tracking-widest mb-1">Passing</p>
-                      <p className="text-4xl font-black text-[#FACC15]">{exam.result_statistics.passing_marks}</p>
-                   </div>
-                   <div>
-                      <p className="text-slate-500 text-xs font-bold uppercase tracking-widest mb-1">Criteria</p>
-                      <p className="text-xl font-bold mt-2">{exam.result_statistics.passing_criteria}</p>
-                   </div>
+                {/* Header */}
+                <div className="mb-8 max-w-2xl">
+                  <span className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#FACC15] ring-1 ring-white/15">
+                    <TrendingUp size={14} /> Result Statistics
+                  </span>
+                  <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{exam.result_statistics.title}</h2>
+                  <p className="mt-3 text-base leading-relaxed text-white/75">{exam.result_statistics.description}</p>
+                </div>
+
+                {/* Key numbers */}
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <StatTile icon={<Target size={22} />} label="Total Marks" value={exam.result_statistics.total_marks} />
+                  <StatTile icon={<Award size={22} />} label="Passing Marks" value={exam.result_statistics.passing_marks} accent />
+                </div>
+
+                {/* Passing criteria */}
+                <div className="mt-5 flex items-start gap-4 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white">
+                    <CheckCircle size={22} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-white/60">Passing Criteria</p>
+                    <p className="mt-1.5 text-base font-semibold leading-relaxed text-white/90">{exam.result_statistics.passing_criteria}</p>
+                  </div>
                 </div>
               </div>
             </section>
@@ -269,6 +285,19 @@ export default function ExamDetailClient({
     </div>
   )
 }
+
+// Statistics tile (used inside the blue Result Statistics card)
+const StatTile = ({ icon, label, value, accent = false }: { icon: React.ReactNode; label: string; value: React.ReactNode; accent?: boolean }) => (
+  <div className={`rounded-2xl border p-6 backdrop-blur-sm transition-all hover:-translate-y-0.5 ${accent ? 'border-[#FACC15]/40 bg-[#FACC15]/10' : 'border-white/10 bg-white/5 hover:bg-white/10'}`}>
+    <div className={`mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl ${accent ? 'bg-[#FACC15]/20 text-[#FACC15]' : 'bg-white/10 text-white'}`}>
+      {icon}
+    </div>
+    <p className="text-[11px] font-bold uppercase tracking-widest text-white/60">{label}</p>
+    <p className={`mt-1.5 break-words text-2xl font-black leading-tight sm:text-3xl ${accent ? 'text-[#FACC15]' : 'text-white'}`}>
+      {value}
+    </p>
+  </div>
+)
 
 // Minimal Helper Component
 const StatCard = ({ icon, label, value, color }: any) => (
